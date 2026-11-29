@@ -10,11 +10,11 @@ none
 false
 TRACE;RELEASE;NET;NET10_0;NETCOREAPP;WINDOWS;WINDOWS10_0_19041_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NET10_0_OR_GREATER;NETCOREAPP1_0_OR_GREATER;NETCOREAPP1_1_OR_GREATER;NETCOREAPP2_0_OR_GREATER;NETCOREAPP2_1_OR_GREATER;NETCOREAPP2_2_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS10_0_19041_0_OR_GREATER;WINDOWS10_0_18362_0_OR_GREATER;WINDOWS10_0_17763_0_OR_GREATER;WINDOWS8_0_OR_GREATER;WINDOWS7_0_OR_GREATER
 
-14-148310108
+15706825536
 
-17-141442582
-2121267861004
-BoardToolbarButton.xaml;ColorPickerButton.xaml;CopyButton.xaml;GeometryButton.xaml;LabeledSettingsCard.xaml;LabeledToggleSwitch.xaml;PenColorButton.xaml;Popups\PopupShellContent.xaml;Popups\PopupTabShellContent.xaml;Popups\PopupTabTitleBar.xaml;Popups\PopupTitleBar.xaml;QuickPanelButton.xaml;ToolbarImageButton.xaml;ToolMenuButton.xaml;
+19-2074432072
+209-262043568
+BoardToolbarButton.xaml;ColorPickerButton.xaml;CopyButton.xaml;GeometryButton.xaml;LabeledSettingsCard.xaml;LabeledToggleSwitch.xaml;PenColorButton.xaml;Popups\PopupShellContent.xaml;Popups\PopupTabShellContent.xaml;Popups\PopupTabTitleBar.xaml;Popups\PopupTitleBar.xaml;QuickPanelButton.xaml;Themes\SettingsSwitch.xaml;ToolbarImageButton.xaml;ToolMenuButton.xaml;
 
 False
 

@@ -53,18 +53,10 @@
           "framework": "net10.0-windows10.0.19041",
           "targetAlias": "net10.0-windows10.0.19041.0",
           "dependencies": {
-            "InkCanvasForClass.UI.WPF.Modern": {
-              "target": "Package",
-              "version": "[0.11.0-icc.7df536a, )"
-            },
             "Microsoft.SourceLink.GitHub": {
               "suppressParent": "All",
               "target": "Package",
               "version": "[10.0.303, )"
-            },
-            "iNKORE.UI.WPF": {
-              "target": "Package",
-              "version": "[1.2.8, )"
             }
           },
           "imports": [

@@ -113,8 +113,24 @@
         </member>
         <member name="T:Ink_Canvas.Controls.LabeledSettingsCard">
             <summary>
+            设置卡片（纯 WPF，无第三方依赖）：图标 + 标题/说明 + 右侧开关。
+            属性与旧 iNKORE 版本保持兼容，页面迁移期间可原样使用。
+            </summary>
+            <summary>
             LabeledSettingsCard
             </summary>
+        </member>
+        <member name="P:Ink_Canvas.Controls.LabeledSettingsCard.ToggleSwitchControl">
+            <summary>内部开关（替代旧的 iNKORE ToggleSwitch 属性）。</summary>
+        </member>
+        <member name="F:Ink_Canvas.Controls.LabeledSettingsCard.IconProperty">
+            <summary>字形或任意图标内容：字符串按 Segoe 字形显示，UIElement 直接显示；也接受旧 iNKORE FontIconData（按 Glyph 反射）。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.LabeledSettingsCard.ApplyIcon">
+            <summary>把来源解析成最小的图标展示；无来源时隐藏图标列。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.LabeledSettingsCard.TryResolveGlyph(System.Object,System.String@)">
+            <summary>字符串直接当字形；其它对象（如旧 iNKORE FontIconData）反射取 Glyph 属性。</summary>
         </member>
         <member name="M:Ink_Canvas.Controls.LabeledSettingsCard.InitializeComponent">
             <summary>
@@ -122,6 +138,9 @@
             </summary>
         </member>
         <member name="T:Ink_Canvas.Controls.LabeledToggleSwitch">
+            <summary>
+            「标签 + 开关 + 提示」组合（纯 WPF），替代旧的 iNKORE 版实现。
+            </summary>
             <summary>
             LabeledToggleSwitch
             </summary>
@@ -189,6 +208,24 @@
         <member name="M:Ink_Canvas.Controls.QuickPanelButton.InitializeComponent">
             <summary>
             InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.SettingsSwitch">
+            <summary>
+            纯 WPF 开关控件（无第三方依赖），替代旧的 iNKORE <c>ui:ToggleSwitch</c>。
+            视觉样式见 Themes/SettingsSwitch.xaml，控件库内所有页面统一使用它，避免重复定义模板。
+            </summary>
+        </member>
+        <member name="P:Ink_Canvas.Controls.SettingsSwitch.IsOn">
+            <summary>与 IsChecked 等价的布尔值，便于沿用旧代码的 IsOn 写法。</summary>
+        </member>
+        <member name="E:Ink_Canvas.Controls.SettingsSwitch.Toggled">
+            <summary>用户交互导致的开关变化（等价于 Checked/Unchecked 的合并事件）。</summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.SpacingStackPanel">
+            <summary>
+            简易堆叠面板（纯 WPF），支持 Orientation 与 Spacing，
+            用于替代旧 iNKORE 的 SimpleStackPanel。
             </summary>
         </member>
         <member name="T:Ink_Canvas.Controls.ToolbarImageButton">
