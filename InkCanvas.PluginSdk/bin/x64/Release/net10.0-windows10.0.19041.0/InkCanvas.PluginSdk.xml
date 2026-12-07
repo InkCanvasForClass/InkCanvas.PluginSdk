@@ -1723,6 +1723,12 @@
             工具栏仍可操作；结束放映时一定退出选择。插件应同步自己的播放器交互模式。
             </summary>
         </member>
+        <member name="P:Ink_Canvas.Plugins.PresentationSourceDescriptor.SupportsExternalAnnotation">
+            <summary>由演示源接管全部批注输入；宿主只保留工具栏。</summary>
+        </member>
+        <member name="P:Ink_Canvas.Plugins.PresentationSourceDescriptor.AnnotationStatus">
+            <summary>播放器更新状态，宿主在 UI 线程读取。</summary>
+        </member>
         <member name="T:Ink_Canvas.Plugins.IQuoteService">
             <summary>
             名言（鸡汤/一言）服务：供插件读取宿主内置的名言预设、触发白板水印名言刷新。
