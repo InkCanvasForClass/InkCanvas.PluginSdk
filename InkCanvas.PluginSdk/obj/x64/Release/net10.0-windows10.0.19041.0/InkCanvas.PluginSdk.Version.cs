@@ -12,7 +12,7 @@
 
 [assembly: global::System.Reflection.AssemblyVersionAttribute("1.8.1.2")]
 [assembly: global::System.Reflection.AssemblyFileVersionAttribute("1.8.1.2")]
-[assembly: global::System.Reflection.AssemblyInformationalVersionAttribute("1.8.1+265376c466")]
+[assembly: global::System.Reflection.AssemblyInformationalVersionAttribute("1.8.1+645a60d286")]
 #if NETSTANDARD || NETFRAMEWORK || NETCOREAPP
 [global::System.CodeDom.Compiler.GeneratedCode("Nerdbank.GitVersioning.Tasks","3.9.50.28654")]
 #endif
@@ -22,13 +22,13 @@
 internal static partial class ThisAssembly {
     internal const string AssemblyConfiguration = "Release";
     internal const string AssemblyFileVersion = "1.8.1.2";
-    internal const string AssemblyInformationalVersion = "1.8.1+265376c466";
+    internal const string AssemblyInformationalVersion = "1.8.1+645a60d286";
     internal const string AssemblyName = "InkCanvas.PluginSdk";
     internal const string AssemblyTitle = "InkCanvas.PluginSdk";
     internal const string AssemblyVersion = "1.8.1.2";
-    internal static readonly global::System.DateTime GitCommitAuthorDate = new global::System.DateTime(639321857740000000L, global::System.DateTimeKind.Utc);
-    internal static readonly global::System.DateTime GitCommitDate = new global::System.DateTime(639321857740000000L, global::System.DateTimeKind.Utc);
-    internal const string GitCommitId = "265376c466bc84ca2b4e6d9d5dbd435ba88511d7";
+    internal static readonly global::System.DateTime GitCommitAuthorDate = new global::System.DateTime(639322275490000000L, global::System.DateTimeKind.Utc);
+    internal static readonly global::System.DateTime GitCommitDate = new global::System.DateTime(639322275490000000L, global::System.DateTimeKind.Utc);
+    internal const string GitCommitId = "645a60d286f3da337212aec338d0323bdb3f96aa";
     internal const bool IsPrerelease = false;
     internal const bool IsPublicRelease = false;
     internal const string RootNamespace = "Ink_Canvas.Plugins";
