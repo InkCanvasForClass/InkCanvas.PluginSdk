@@ -44,6 +44,41 @@
             InitializeComponent
             </summary>
         </member>
+        <member name="T:Ink_Canvas.Controls.TapClickHelper">
+            <summary>
+            统一菜单与工具栏控件的轻点识别。
+            <para>只做两件事：关闭目标控件及其 Popup 的 PressAndHold、Flicks 与触摸反馈，
+            避免首下轻点被系统手势识别器吞掉；把 WPF 原生的 MouseDown / MouseUp / MouseLeave
+            转发给业务回调。</para>
+            <para>不再自行捕获 Touch/Stylus，也不再合成鼠标事件：工具栏与菜单完全交给 WPF
+            内置的触摸提升管线处理，避免自管捕获在真机上出现的丢 Up、双击、首击失效等问题。</para>
+            </summary>
+        </member>
+        <member name="F:Ink_Canvas.Controls.TapClickHelper._activeMousePressElement">
+            <summary>最近一次在挂载了轻点处理的元素上按下的那个元素。</summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.TapClickHelper.PressOwner">
+            <summary>本次按下发生在哪里：无记录 / 别处 / 某个挂载了轻点处理的元素。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.TapClickHelper.DisableStylusGestures(System.Windows.DependencyObject)">
+            <summary>
+            在元素上禁用 WPF PressAndHold / Flicks / 触摸反馈，防止弹窗（独立 PopupRoot）内首下点击被拖延或吞噬。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.TapClickHelper.ConfigurePopupForTouch(System.Windows.Controls.Primitives.Popup)">
+            <summary>
+            为 <see cref="T:System.Windows.Controls.Primitives.Popup"/> 及其当前/后续展开的 <c>PopupRoot</c> 配置触摸可靠性属性。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.TapClickHelper.AttachTap(System.Windows.UIElement,System.Action{System.Windows.Input.MouseButtonEventArgs},System.Action{System.Windows.Input.MouseButtonEventArgs},System.Action)">
+            <summary>
+            为自定义按钮或可点击容器挂载统一的鼠标轻点处理（幂等：重复调用会更新回调）。
+            触摸与手写笔由 WPF 原生提升为鼠标事件后走同一路径。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.TapClickHelper.EnsureGlobalMouseHook">
+            <summary>任意窗口的新按下都会覆盖上一次的按下记录，避免其残留后误触发下一次抬起。</summary>
+        </member>
         <member name="T:Ink_Canvas.Controls.InkResourceCache">
             <summary>
             工具栏图标几何与画刷的静态缓存。
@@ -131,6 +166,9 @@
         </member>
         <member name="M:Ink_Canvas.Controls.LabeledSettingsCard.TryResolveGlyph(System.Object,System.String@)">
             <summary>字符串直接当字形；其它对象（如旧 iNKORE FontIconData）反射取 Glyph 属性。</summary>
+        </member>
+        <member name="F:Ink_Canvas.Controls.LabeledSettingsCard.ShowSwitchStateProperty">
+            <summary>在开关左侧显示明确的“已开启/已关闭”状态文字。</summary>
         </member>
         <member name="M:Ink_Canvas.Controls.LabeledSettingsCard.InitializeComponent">
             <summary>
@@ -291,6 +329,12 @@
              同优先级：每个元素只允许一条弹簧在跑，后发起的调用接管前者。
              数值求解本身在 <see cref="T:Ink_Canvas.Helpers.Motion.SpringSolver"/> 里，与 WPF 解耦、可单测。
              </remarks>
+        </member>
+        <member name="P:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.SpeedMultiplier">
+            <summary>
+            全局弹簧播放速度倍率。由主程序的 Debug 动画速度设置同步，语义与 AnimationSpeed 一致：
+            2 = 两倍速，0.5 = 半速。数值只影响动画求值步长，不改变弹簧参数。
+            </summary>
         </member>
         <member name="M:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.For(System.Windows.FrameworkElement)">
             <summary>取得元素对应的驱动器（每个元素一个，重复使用同一个 Transform）。</summary>
