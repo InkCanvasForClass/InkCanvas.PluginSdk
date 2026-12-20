@@ -6,7 +6,7 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "InkCanvas.PluginSdk/1.8.1.4-g2463725442": {
+      "InkCanvas.PluginSdk/1.8.1.4-g4d88240ee6": {
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection": "6.0.0",
           "Microsoft.SourceLink.GitHub": "10.0.303",
@@ -66,7 +66,7 @@
     }
   },
   "libraries": {
-    "InkCanvas.PluginSdk/1.8.1.4-g2463725442": {
+    "InkCanvas.PluginSdk/1.8.1.4-g4d88240ee6": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
