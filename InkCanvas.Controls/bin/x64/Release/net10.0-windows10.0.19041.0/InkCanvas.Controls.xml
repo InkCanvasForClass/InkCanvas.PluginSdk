@@ -149,23 +149,22 @@
         <member name="T:Ink_Canvas.Controls.LabeledSettingsCard">
             <summary>
             设置卡片（纯 WPF，无第三方依赖）：图标 + 标题/说明 + 右侧开关。
-            属性与旧 iNKORE 版本保持兼容，页面迁移期间可原样使用。
             </summary>
             <summary>
             LabeledSettingsCard
             </summary>
         </member>
         <member name="P:Ink_Canvas.Controls.LabeledSettingsCard.ToggleSwitchControl">
-            <summary>内部开关（替代旧的 iNKORE ToggleSwitch 属性）。</summary>
+            <summary>内部开关。</summary>
         </member>
         <member name="F:Ink_Canvas.Controls.LabeledSettingsCard.IconProperty">
-            <summary>字形或任意图标内容：字符串按 Segoe 字形显示，UIElement 直接显示；也接受旧 iNKORE FontIconData（按 Glyph 反射）。</summary>
+            <summary>字形字符串或 UIElement 图标内容。</summary>
         </member>
         <member name="M:Ink_Canvas.Controls.LabeledSettingsCard.ApplyIcon">
             <summary>把来源解析成最小的图标展示；无来源时隐藏图标列。</summary>
         </member>
         <member name="M:Ink_Canvas.Controls.LabeledSettingsCard.TryResolveGlyph(System.Object,System.String@)">
-            <summary>字符串直接当字形；其它对象（如旧 iNKORE FontIconData）反射取 Glyph 属性。</summary>
+            <summary>字符串直接作为字形显示。</summary>
         </member>
         <member name="F:Ink_Canvas.Controls.LabeledSettingsCard.ShowSwitchStateProperty">
             <summary>在开关左侧显示明确的“已开启/已关闭”状态文字。</summary>
