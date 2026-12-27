@@ -45,3 +45,7 @@ D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.Controls\obj\x64\Release\
 D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.Controls\obj\x64\Release\InkCanvas.Controls.pdb
 D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.Controls\obj\x64\Release\ref\InkCanvas.Controls.dll
 D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.Controls\obj\x64\Release\InkCanva.FEF675AC.Up2Date
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.Controls\bin\Release\x64\net10\InkCanvas.Controls.deps.json
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.Controls\bin\Release\x64\net10\InkCanvas.Controls.dll
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.Controls\bin\Release\x64\net10\InkCanvas.Controls.pdb
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.Controls\bin\Release\x64\net10\InkCanvas.Controls.xml
