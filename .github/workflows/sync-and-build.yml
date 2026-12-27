@@ -53,8 +53,19 @@ jobs:
             $global:LASTEXITCODE = 0
           }
 
-          # 将社区仓库的 version.json 一并带入，使独立构建时 NBGV 能依据 version.json 计算版本号（而非回退到默认 1.0）。
-          Copy-Item (Join-Path $env:GITHUB_WORKSPACE "community-source/version.json") (Join-Path $env:GITHUB_WORKSPACE "version.json") -Force
+          # 同步项目导入的共享 MSBuild 配置，以及供独立构建计算版本号的 version.json。
+          $sharedFiles = @("build/InkCanvas.OutputLayout.props", "version.json")
+          foreach ($sharedFile in $sharedFiles) {
+            $source = Join-Path $env:GITHUB_WORKSPACE "community-source/$sharedFile"
+            $destination = Join-Path $env:GITHUB_WORKSPACE $sharedFile
+
+            if (-not (Test-Path $source)) {
+              throw "Shared file was not found: $source"
+            }
+
+            New-Item -ItemType Directory -Path (Split-Path -Parent $destination) -Force | Out-Null
+            Copy-Item $source $destination -Force
+          }
 
           Remove-Item (Join-Path $env:GITHUB_WORKSPACE "community-source") -Recurse -Force
 
@@ -77,7 +88,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add InkCanvas.Controls InkCanvas.PluginSdk
+          git add InkCanvas.Controls InkCanvas.PluginSdk build/InkCanvas.OutputLayout.props
 
           if (git diff --cached --quiet) {
             Write-Host "No source changes to commit."
