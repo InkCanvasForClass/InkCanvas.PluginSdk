@@ -1,0 +1,482 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>InkCanvas.Controls</name>
+    </assembly>
+    <members>
+        <member name="T:Ink_Canvas.Controls.BoardToolbarButton">
+            <summary>
+            BoardToolbarButton
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.BoardToolbarButton.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.ColorPickerButton">
+            <summary>
+            ColorPickerButton
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.ColorPickerButton.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.CopyButton">
+            <summary>
+            CopyButton
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.CopyButton.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.GeometryButton">
+            <summary>
+            GeometryButton
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.GeometryButton.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.TapClickHelper">
+            <summary>
+            统一菜单与工具栏控件的轻点识别。
+            <para>只做两件事：关闭目标控件及其 Popup 的 PressAndHold、Flicks 与触摸反馈，
+            避免首下轻点被系统手势识别器吞掉；把 WPF 原生的 MouseDown / MouseUp / MouseLeave
+            转发给业务回调。</para>
+            <para>不再自行捕获 Touch/Stylus，也不再合成鼠标事件：工具栏与菜单完全交给 WPF
+            内置的触摸提升管线处理，避免自管捕获在真机上出现的丢 Up、双击、首击失效等问题。</para>
+            </summary>
+        </member>
+        <member name="F:Ink_Canvas.Controls.TapClickHelper._activeMousePressElement">
+            <summary>最近一次在挂载了轻点处理的元素上按下的那个元素。</summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.TapClickHelper.PressOwner">
+            <summary>本次按下发生在哪里：无记录 / 别处 / 某个挂载了轻点处理的元素。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.TapClickHelper.DisableStylusGestures(System.Windows.DependencyObject)">
+            <summary>
+            在元素上禁用 WPF PressAndHold / Flicks / 触摸反馈，防止弹窗（独立 PopupRoot）内首下点击被拖延或吞噬。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.TapClickHelper.ConfigurePopupForTouch(System.Windows.Controls.Primitives.Popup)">
+            <summary>
+            为 <see cref="T:System.Windows.Controls.Primitives.Popup"/> 及其当前/后续展开的 <c>PopupRoot</c> 配置触摸可靠性属性。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.TapClickHelper.AttachTap(System.Windows.UIElement,System.Action{System.Windows.Input.MouseButtonEventArgs},System.Action{System.Windows.Input.MouseButtonEventArgs},System.Action)">
+            <summary>
+            为自定义按钮或可点击容器挂载统一的鼠标轻点处理（幂等：重复调用会更新回调）。
+            触摸与手写笔由 WPF 原生提升为鼠标事件后走同一路径。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.TapClickHelper.EnsureGlobalMouseHook">
+            <summary>任意窗口的新按下都会覆盖上一次的按下记录，避免其残留后误触发下一次抬起。</summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.InkResourceCache">
+            <summary>
+            工具栏图标几何与画刷的静态缓存。
+            图标路径字符串、颜色都是不可变输入，解析/创建一次后的产物可以全局共享：
+            缓存对象一律冻结（Freezable.Freeze），既保证跨线程安全，也避免每次工具切换
+            或主题刷新时重复解析 Path 数据、重复实例化画刷。
+            </summary>
+        </member>
+        <member name="P:Ink_Canvas.Controls.InkResourceCache.GeometryParseCount">
+            <summary>累计 <see cref="M:System.Windows.Media.Geometry.Parse(System.String)"/> 次数，用于校验缓存命中（防回归）。</summary>
+        </member>
+        <member name="P:Ink_Canvas.Controls.InkResourceCache.GeometryCacheHits">
+            <summary>累计几何缓存命中次数。</summary>
+        </member>
+        <member name="P:Ink_Canvas.Controls.InkResourceCache.BrushCreateCount">
+            <summary>累计画刷创建次数，用于校验缓存命中（防回归）。</summary>
+        </member>
+        <member name="P:Ink_Canvas.Controls.InkResourceCache.BrushCacheHits">
+            <summary>累计画刷缓存命中次数。</summary>
+        </member>
+        <member name="P:Ink_Canvas.Controls.InkResourceCache.CachedGeometryCount">
+            <summary>已缓存的不同图标路径数量。</summary>
+        </member>
+        <member name="P:Ink_Canvas.Controls.InkResourceCache.CachedBrushCount">
+            <summary>已缓存的不同画刷颜色数量。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.InkResourceCache.GetGeometry(System.String)">
+            <summary>
+            获取图标路径对应的几何对象。相同路径始终返回同一个已冻结实例。
+            </summary>
+            <param name="path">XAML 几何路径字符串。</param>
+        </member>
+        <member name="M:Ink_Canvas.Controls.InkResourceCache.GetBrush(System.Windows.Media.Color)">
+            <summary>
+            获取颜色对应的纯色画刷。相同颜色始终返回同一个已冻结实例。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.InkResourceCache.SetGeometry(System.Windows.Media.GeometryDrawing,System.String)">
+            <summary>
+            仅在几何实例发生变化时才写入 <see cref="P:System.Windows.Media.GeometryDrawing.Geometry"/>，返回是否真正发生了更新。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.InkResourceCache.SetGeometry(System.Windows.Media.GeometryDrawing,System.Windows.Media.Geometry)">
+            <summary>
+            仅在几何实例发生变化时才写入 <see cref="P:System.Windows.Media.GeometryDrawing.Geometry"/>，返回是否真正发生了更新。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.InkResourceCache.SetBrush(System.Windows.Media.GeometryDrawing,System.Windows.Media.Color)">
+            <summary>
+            仅在画刷实例发生变化时才写入 <see cref="P:System.Windows.Media.GeometryDrawing.Brush"/>，返回是否真正发生了更新。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.InkResourceCache.SetBrush(System.Windows.Media.GeometryDrawing,System.Windows.Media.Brush)">
+            <summary>
+            仅在画刷实例发生变化时才写入 <see cref="P:System.Windows.Media.GeometryDrawing.Brush"/>，返回是否真正发生了更新。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.InkResourceCache.SetBrush(System.Windows.Media.Brush@,System.Windows.Media.Color)">
+            <summary>
+            仅在画刷实例发生变化时才写入目标画刷属性的当前值，返回是否真正发生了更新。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.InkResourceCache.SetBrush(System.Windows.Media.Brush@,System.Windows.Media.Brush)">
+            <summary>
+            仅在画刷实例发生变化时才写入目标画刷属性的当前值，返回是否真正发生了更新。
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.LabeledSettingsCard">
+            <summary>
+            设置卡片（纯 WPF，无第三方依赖）：图标 + 标题/说明 + 右侧开关。
+            </summary>
+            <summary>
+            LabeledSettingsCard
+            </summary>
+        </member>
+        <member name="P:Ink_Canvas.Controls.LabeledSettingsCard.ToggleSwitchControl">
+            <summary>内部开关。</summary>
+        </member>
+        <member name="F:Ink_Canvas.Controls.LabeledSettingsCard.IconProperty">
+            <summary>字形字符串或 UIElement 图标内容。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.LabeledSettingsCard.ApplyIcon">
+            <summary>把来源解析成最小的图标展示；无来源时隐藏图标列。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.LabeledSettingsCard.TryResolveGlyph(System.Object,System.String@)">
+            <summary>字符串直接作为字形显示。</summary>
+        </member>
+        <member name="F:Ink_Canvas.Controls.LabeledSettingsCard.ShowSwitchStateProperty">
+            <summary>在开关左侧显示明确的“已开启/已关闭”状态文字。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.LabeledSettingsCard.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.LabeledToggleSwitch">
+            <summary>
+            「标签 + 开关 + 提示」组合（纯 WPF），替代旧的 iNKORE 版实现。
+            </summary>
+            <summary>
+            LabeledToggleSwitch
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.LabeledToggleSwitch.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.PenColorButton">
+            <summary>
+            PenColorButton
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.PenColorButton.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.PopupShellContent">
+            <summary>
+            PopupShellContent
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.PopupShellContent.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.PopupTabShellContent">
+            <summary>
+            PopupTabShellContent
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.PopupTabShellContent.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.PopupTabTitleBar">
+            <summary>
+            PopupTabTitleBar
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.PopupTabTitleBar.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.PopupTitleBar">
+            <summary>
+            PopupTitleBar
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.PopupTitleBar.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.QuickPanelButton">
+            <summary>
+            QuickPanelButton
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.QuickPanelButton.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.SettingsSwitch">
+            <summary>
+            纯 WPF 开关控件（无第三方依赖），替代旧的 iNKORE <c>ui:ToggleSwitch</c>。
+            视觉样式见 Themes/SettingsSwitch.xaml，控件库内所有页面统一使用它，避免重复定义模板。
+            </summary>
+        </member>
+        <member name="P:Ink_Canvas.Controls.SettingsSwitch.IsOn">
+            <summary>与 IsChecked 等价的布尔值，便于沿用旧代码的 IsOn 写法。</summary>
+        </member>
+        <member name="E:Ink_Canvas.Controls.SettingsSwitch.Toggled">
+            <summary>用户交互导致的开关变化（等价于 Checked/Unchecked 的合并事件）。</summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.SpacingStackPanel">
+            <summary>
+            简易堆叠面板（纯 WPF），支持 Orientation 与 Spacing，
+            用于替代旧 iNKORE 的 SimpleStackPanel。
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.ToolbarImageButton">
+            <summary>
+            ToolbarImageButton
+            </summary>
+        </member>
+        <member name="P:Ink_Canvas.Controls.ToolbarImageButton.ContentSpring">
+            <summary>内容层的弹簧驱动器：位移全部由它接管 ButtonContent 的 RenderTransform。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.ToolbarImageButton.SetIconInnerOutline(System.Windows.Media.Brush,System.Double)">
+            <summary>
+            为图标添加向内描边：描边完全位于图标轮廓内部，不会改变图标的视觉大小。
+            实现方式为以 2 倍线宽居中描边，并将整层裁剪到图标轮廓内，外半圈被裁掉，只保留向内的半圈。
+            </summary>
+            <param name="outlineBrush">描边颜色</param>
+            <param name="width">描边可见宽度（图标 24x24 坐标系单位）</param>
+        </member>
+        <member name="M:Ink_Canvas.Controls.ToolbarImageButton.ClearIconInnerOutline">
+            <summary>
+            移除图标描边。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.ToolbarImageButton.ApplyCompactMode(System.Boolean)">
+            <summary>
+            应用紧凑浮动栏模式：开启后隐藏常驻文字标签，并让图标在保持纵横比的前提下拉伸填满空出的区域。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.ToolbarImageButton.SetSelectedVisualOffset(System.Boolean,System.Nullable{Ink_Canvas.Helpers.Motion.SpringSpec})">
+            <summary>
+            切换选中/未选中的视觉偏移（选中上移 2px，未选中居中）。
+            </summary>
+            <param name="isSelected">是否处于选中态。</param>
+            <param name="spec">弹簧手感；不传时用轻快档（小位移不需要慢速）。</param>
+        </member>
+        <member name="M:Ink_Canvas.Controls.ToolbarImageButton.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Controls.ToolMenuButton">
+            <summary>
+            ToolMenuButton
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Controls.ToolMenuButton.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator">
+             <summary>
+             基于弹簧模型的 2D 平移动画驱动器。
+             </summary>
+             <remarks>
+             关键设计：**不逐帧改布局属性**。WPF 里 Margin / Width / Left 这类属性每帧变化都会触发
+             一次完整布局 + 重绘，动画帧一多就掉帧，而且这是 UI 线程上的死开销，无法被合成线程接管。
+             这里改成：布局属性一次直接落到终点（只布局一次），视觉位移交给 <see cref="T:System.Windows.Media.TranslateTransform"/>，
+             由合成线程插值。效果等价于"元素从 A 滑到 B"，但每帧不再有布局开销。
+            
+             另一个好处是中断友好：弹簧自带速度状态，重定向时把当前位移与速度带进新的求解，
+             视觉上不会出现"停一下再重来"，这正是旧实现里固定缓动曲线硬切的问题。
+             同优先级：每个元素只允许一条弹簧在跑，后发起的调用接管前者。
+             数值求解本身在 <see cref="T:Ink_Canvas.Helpers.Motion.SpringSolver"/> 里，与 WPF 解耦、可单测。
+             </remarks>
+        </member>
+        <member name="P:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.SpeedMultiplier">
+            <summary>
+            全局弹簧播放速度倍率。由主程序的 Debug 动画速度设置同步，语义与 AnimationSpeed 一致：
+            2 = 两倍速，0.5 = 半速。数值只影响动画求值步长，不改变弹簧参数。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.For(System.Windows.FrameworkElement)">
+            <summary>取得元素对应的驱动器（每个元素一个，重复使用同一个 Transform）。</summary>
+        </member>
+        <member name="P:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.CurrentOffset">
+            <summary>当前视觉偏移（相对布局位置）。</summary>
+        </member>
+        <member name="P:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.CurrentVelocity">
+            <summary>当前偏移速度（DIP/s），用于中断时把动量带进新弹簧。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.SnapToLayout">
+            <summary>
+            立刻结束当前弹簧并把偏移归零（不改布局位置）。
+            布局即将被外部改写时先调用它，避免旧偏移叠加到新位置上造成跳变。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.SetOffset(System.Windows.Vector)">
+            <summary>
+            立刻把视觉偏移设成指定值（不播放动画）。
+            用于建立控件时的初始偏移：之后第一次 <see cref="M:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.RunAsync(System.Windows.Vector,System.Windows.Vector,System.Windows.Vector,Ink_Canvas.Helpers.Motion.SpringSpec)"/> 才能从正确的位置起步，
+            而不是先跳一下再动。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.RunAsync(System.Windows.Vector,System.Windows.Vector,System.Windows.Vector,Ink_Canvas.Helpers.Motion.SpringSpec)">
+            <summary>
+            从给定偏移起步，弹簧收敛到 <paramref name="to"/>（通常是零偏移 = 布局位置）。
+            </summary>
+            <param name="from">起始偏移。</param>
+            <param name="to">目标偏移。</param>
+            <param name="initialVelocity">初始速度（DIP/s），用于衔接被打断的上一次运动。</param>
+            <param name="spec">弹簧参数。</param>
+            <returns>弹簧静止后完成的任务。</returns>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.EnsureTransformAttached">
+            <summary>
+            其它动画辅助类会整体替换元素的 RenderTransform，被换掉之后继续写旧 Transform
+            就是"动画跑了但画面没动"。每次启动前对齐一次。
+            </summary>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.CompleteImmediately(System.Threading.Tasks.TaskCompletionSource{System.Boolean})">
+            <summary>跳过动画直接落到目标偏移并完成。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringTranslateAnimator.ForceSettle">
+            <summary>兜底：无论求解进行到哪一步，直接钉到目标并结束。</summary>
+        </member>
+        <member name="T:Ink_Canvas.Helpers.Motion.SpringSpec">
+            <summary>
+            弹簧运动参数：阻尼比 + 无阻尼角频率（质量归一化为 1）。
+            </summary>
+            <remarks>
+            用阻尼比而不是直接给 stiffness/damping，是因为"手感"由它决定，调参时不必反推单位：
+            ζ &lt; 1 会过冲（有弹性），ζ = 1 临界阻尼（最快且不过冲），ζ &gt; 1 偏黏。
+            停止条件与具体像素无关，按"位移足够小且速度足够小"判定，避免不同 DPI/缩放下残留抖动。
+            </remarks>
+        </member>
+        <member name="F:Ink_Canvas.Helpers.Motion.SpringSpec.DampingRatio">
+            <summary>阻尼比。</summary>
+        </member>
+        <member name="F:Ink_Canvas.Helpers.Motion.SpringSpec.AngularFrequency">
+            <summary>无阻尼角频率 ω₀（rad/s），越大越快。</summary>
+        </member>
+        <member name="F:Ink_Canvas.Helpers.Motion.SpringSpec.PositionTolerance">
+            <summary>位移收敛阈值（DIP）。</summary>
+        </member>
+        <member name="F:Ink_Canvas.Helpers.Motion.SpringSpec.VelocityTolerance">
+            <summary>速度收敛阈值（DIP/s）。</summary>
+        </member>
+        <member name="P:Ink_Canvas.Helpers.Motion.SpringSpec.Gentle">
+            <summary>柔和：临界阻尼，稍慢，长距离滑动时不会显得急。</summary>
+        </member>
+        <member name="P:Ink_Canvas.Helpers.Motion.SpringSpec.Standard">
+            <summary>标准：轻微过冲，接近系统级动效手感。</summary>
+        </member>
+        <member name="P:Ink_Canvas.Helpers.Motion.SpringSpec.Snappy">
+            <summary>轻快：更快且几乎不过冲，用于频繁触发的小位移。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringSpec.FromPreset(System.Int32)">
+            <summary>按设置里的三档预设取参数；越界值回落到标准。</summary>
+        </member>
+        <member name="T:Ink_Canvas.Helpers.Motion.SpringSolver">
+            <summary>
+            一维阻尼弹簧的数值求解器（纯数学，不依赖 WPF，可直接单元测试）。
+            </summary>
+            <remarks>
+            质量归一化为 1，方程：x'' = -ω₀²(x - target) - 2ζω₀·x'。
+            采用固定步长的半隐式（辛）欧拉：先更新速度再用新速度更新位置。
+            相比显式欧拉，它在高 ω₀ 下不发散；固定步长则保证掉帧（帧间隔突然变大）时
+            行为不跳变——调用方把真实帧间隔切成若干等长小步即可。
+            </remarks>
+        </member>
+        <member name="F:Ink_Canvas.Helpers.Motion.SpringSolver.DefaultFixedStepSeconds">
+            <summary>推荐积分步长（秒）。</summary>
+        </member>
+        <member name="F:Ink_Canvas.Helpers.Motion.SpringSolver.MaxFrameSeconds">
+            <summary>单帧最大推进时间（秒）：长时间卡顿后不要一次跨过整段动画。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringSolver.StepTowards(System.Double,System.Double)">
+            <summary>按给定步长推进一次。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringSolver.Advance(System.Double,System.Double)">
+            <summary>
+            按真实帧间隔推进：内部切成等长小步，超过 <see cref="F:Ink_Canvas.Helpers.Motion.SpringSolver.MaxFrameSeconds"/> 的部分被截断。
+            </summary>
+            <returns>本帧实际推进的时间（秒），截断后的值。</returns>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringSolver.IsSettled(System.Double)">
+            <summary>是否已静止在目标附近。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringSolver.IsDiverged">
+            <summary>数值是否发散（NaN/Infinity）。</summary>
+        </member>
+        <member name="M:Ink_Canvas.Helpers.Motion.SpringSolver.Settle(System.Double)">
+            <summary>直接钉到目标并清零速度（兜底、强制结束时用）。</summary>
+        </member>
+        <member name="T:XamlGeneratedNamespace.GeneratedInternalTypeHelper">
+            <summary>
+            GeneratedInternalTypeHelper
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.CreateInstance(System.Type,System.Globalization.CultureInfo)">
+            <summary>
+            CreateInstance
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.GetPropertyValue(System.Reflection.PropertyInfo,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            GetPropertyValue
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.SetPropertyValue(System.Reflection.PropertyInfo,System.Object,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            SetPropertyValue
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.CreateDelegate(System.Type,System.Object,System.String)">
+            <summary>
+            CreateDelegate
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.AddEventHandler(System.Reflection.EventInfo,System.Object,System.Delegate)">
+            <summary>
+            AddEventHandler
+            </summary>
+        </member>
+    </members>
+</doc>

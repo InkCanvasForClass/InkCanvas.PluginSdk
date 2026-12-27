@@ -1,0 +1,14 @@
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\bin\Release\x64\framework-dependent\net10\InkCanvas.PluginSdk.deps.json
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\bin\Release\x64\framework-dependent\net10\InkCanvas.PluginSdk.dll
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\bin\Release\x64\framework-dependent\net10\InkCanvas.PluginSdk.pdb
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\bin\Release\x64\framework-dependent\net10\InkCanvas.PluginSdk.xml
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\obj\x64\Release\InkCanvas.PluginSdk.csproj.AssemblyReference.cache
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\obj\x64\Release\InkCanvas.PluginSdk.GeneratedMSBuildEditorConfig.editorconfig
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\obj\x64\Release\InkCanvas.PluginSdk.csproj.CoreCompileInputs.cache
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\obj\x64\Release\InkCanvas.PluginSdk.sourcelink.json
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\obj\x64\Release\InkCanvas.PluginSdk.dll
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\obj\x64\Release\refint\InkCanvas.PluginSdk.dll
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\obj\x64\Release\InkCanvas.PluginSdk.xml
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\obj\x64\Release\InkCanvas.PluginSdk.pdb
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\obj\x64\Release\ref\InkCanvas.PluginSdk.dll
+D:\a\InkCanvas.PluginSdk\InkCanvas.PluginSdk\InkCanvas.PluginSdk\obj\x64\Release\InkCanva.42869CE0.Up2Date
