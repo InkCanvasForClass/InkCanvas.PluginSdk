@@ -10,9 +10,9 @@
 
 #pragma warning disable CA2243
 
-[assembly: global::System.Reflection.AssemblyVersionAttribute("1.8.1.5")]
-[assembly: global::System.Reflection.AssemblyFileVersionAttribute("1.8.1.5")]
-[assembly: global::System.Reflection.AssemblyInformationalVersionAttribute("1.8.1+ef348a182b")]
+[assembly: global::System.Reflection.AssemblyVersionAttribute("1.8.1.13")]
+[assembly: global::System.Reflection.AssemblyFileVersionAttribute("1.8.1.13")]
+[assembly: global::System.Reflection.AssemblyInformationalVersionAttribute("1.8.1+343cb71cdf")]
 #if NETSTANDARD || NETFRAMEWORK || NETCOREAPP
 [global::System.CodeDom.Compiler.GeneratedCode("Nerdbank.GitVersioning.Tasks","3.9.50.28654")]
 #endif
@@ -21,14 +21,14 @@
 #endif
 internal static partial class ThisAssembly {
     internal const string AssemblyConfiguration = "Release";
-    internal const string AssemblyFileVersion = "1.8.1.5";
-    internal const string AssemblyInformationalVersion = "1.8.1+ef348a182b";
+    internal const string AssemblyFileVersion = "1.8.1.13";
+    internal const string AssemblyInformationalVersion = "1.8.1+343cb71cdf";
     internal const string AssemblyName = "InkCanvas.PluginSdk";
     internal const string AssemblyTitle = "InkCanvas.PluginSdk";
-    internal const string AssemblyVersion = "1.8.1.5";
-    internal static readonly global::System.DateTime GitCommitAuthorDate = new global::System.DateTime(639341709960000000L, global::System.DateTimeKind.Utc);
-    internal static readonly global::System.DateTime GitCommitDate = new global::System.DateTime(639341709960000000L, global::System.DateTimeKind.Utc);
-    internal const string GitCommitId = "ef348a182b24de9752f4df52c45d8acb63a51c73";
+    internal const string AssemblyVersion = "1.8.1.13";
+    internal static readonly global::System.DateTime GitCommitAuthorDate = new global::System.DateTime(639342085150000000L, global::System.DateTimeKind.Utc);
+    internal static readonly global::System.DateTime GitCommitDate = new global::System.DateTime(639342085150000000L, global::System.DateTimeKind.Utc);
+    internal const string GitCommitId = "343cb71cdffc023a7f8a16dffdd59325d9729bc7";
     internal const bool IsPrerelease = false;
     internal const bool IsPublicRelease = false;
     internal const string RootNamespace = "Ink_Canvas.Plugins";
